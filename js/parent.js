@@ -478,6 +478,7 @@
           id: mod.id,
           level: nextLevel,
           locked: lock.checked,
+          levelChosen: true,
           cursorByLevel: state.cursorByLevel || {},
           prompts: state.prompts || {}
         });

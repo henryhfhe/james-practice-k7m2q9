@@ -12,7 +12,11 @@
     "flower", "tree", "house",
     "ball", "red-ball", "blue-ball", "green-ball", "yellow-ball", "big-ball", "small-ball",
     "running", "eating", "sleeping", "jumping", "sitting", "walking",
-    "drinking", "reading", "swimming", "washing"
+    "drinking", "reading", "swimming", "washing",
+    "waving", "clapping", "cooking", "brushing", "kicking", "climbing", "writing", "hugging",
+    "hot-cup", "cold-cup",
+    "open-door", "closed-door", "open-book", "closed-book",
+    "white-cat", "black-cat", "white-dog", "black-dog"
   ];
 
   var urls = {};

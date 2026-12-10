@@ -1,4 +1,8 @@
-/* Draws prompt levels 0–3 onto choice buttons. Modules 3–5 can use this too. */
+/* Draws prompt levels 0–3 onto choice buttons. Every picture stays in color.
+   Level 1: a calm border for one second.
+   Level 2: the same border stays, and every picture can still be tapped.
+   Level 3: the border stays. Other pictures do not take taps, and they
+   look the same as any other picture. Modules 3–5 can use this too. */
 (function () {
   var hintTimer = null;
 
@@ -15,13 +19,13 @@
     return out;
   }
 
-  function apply(buttons, correctId, level, distractorId) {
+  function apply(buttons, correctId, level) {
     clearHint();
     var all = listFrom(buttons);
     var correctBtn = null;
     for (var i = 0; i < all.length; i++) {
       var btn = all[i];
-      btn.classList.remove("is-hint", "is-gray", "is-steady");
+      btn.classList.remove("is-hint", "is-gray", "is-steady", "is-quiet");
       btn.disabled = false;
       btn.removeAttribute("data-answer");
       if (btn.getAttribute("data-choice") === correctId) correctBtn = btn;
@@ -37,43 +41,12 @@
       return;
     }
 
-    if (level === 2) {
-      var keep = {};
-      keep[correctId] = true;
-      var distractor = distractorId;
-      if (!distractor) {
-        for (var j = 0; j < all.length; j++) {
-          var id = all[j].getAttribute("data-choice");
-          if (id !== correctId) {
-            distractor = id;
-            break;
-          }
-        }
-      }
-      if (distractor) keep[distractor] = true;
-      var enabled = 0;
-      for (var k = 0; k < all.length; k++) {
-        var choice = all[k].getAttribute("data-choice");
-        if (!keep[choice]) {
-          all[k].classList.add("is-gray");
-          all[k].disabled = true;
-        } else {
-          enabled += 1;
-        }
-      }
-      /* Two-option items have nothing left to gray. A steady border keeps
-         level 2 more helpful than the one-second hint at level 1. */
-      if (all.length <= 2) correctBtn.classList.add("is-steady");
-      return;
-    }
+    correctBtn.classList.add("is-steady");
+    if (level < 3) return;
 
     for (var n = 0; n < all.length; n++) {
-      if (all[n].getAttribute("data-choice") !== correctId) {
-        all[n].classList.add("is-gray");
-        all[n].disabled = true;
-      }
+      if (all[n] !== correctBtn) all[n].classList.add("is-quiet");
     }
-    correctBtn.classList.add("is-steady");
   }
 
   window.JamesPromptUI = {

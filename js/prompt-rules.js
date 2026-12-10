@@ -6,7 +6,7 @@
   }
   root.JamesRules = api;
 })(typeof window !== "undefined" ? window : globalThis, function () {
-  var NEW_ITEM_PROMPT = 3;
+  var NEW_ITEM_PROMPT = 0;
 
   function clampPrompt(level) {
     if (level < 0) return 0;

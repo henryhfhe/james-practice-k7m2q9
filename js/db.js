@@ -96,7 +96,8 @@
       images: [],
       questions: [],
       flags: [],
-      rewards: []
+      rewards: [],
+      difficultyLifted: false
     };
   }
 
@@ -200,6 +201,7 @@
         }
         if (migrated) {
           var fresh = emptyProfile(newId(), "James");
+          fresh.difficultyLifted = true;
           return putProfile(db, fresh).then(function () {
             return metaSet(db, "activeProfileId", fresh.id);
           }).then(function () {
@@ -208,6 +210,7 @@
         }
         return readLegacy(db).then(function (legacy) {
           var made = legacyHasData(legacy) ? profileFromLegacy(legacy) : { profile: emptyProfile(newId(), "James"), password: "" };
+          if (!legacyHasData(legacy)) made.profile.difficultyLifted = true;
           return putProfile(db, made.profile).then(function () {
             var jobs = [
               metaSet(db, "activeProfileId", made.profile.id),
@@ -222,6 +225,8 @@
           });
         });
       });
+    }).then(function () {
+      return migrateStoredDifficulty(db);
     });
   }
 
@@ -258,18 +263,46 @@
   }
 
   function defaultModule(id) {
-    return { id: id, level: 1, locked: false, cursorByLevel: {}, prompts: {} };
+    return { id: id, level: 3, locked: false, levelChosen: false, cursorByLevel: {}, prompts: {} };
   }
 
   function copyModule(row) {
     var base = defaultModule(row && row.id);
     if (!row) return base;
     base.id = row.id;
-    base.level = row.level >= 1 && row.level <= 5 ? row.level : 1;
+    base.level = row.level >= 1 && row.level <= 5 ? row.level : 3;
     base.locked = !!row.locked;
+    base.levelChosen = !!row.levelChosen;
     base.cursorByLevel = JSON.parse(JSON.stringify(row.cursorByLevel || {}));
     base.prompts = JSON.parse(JSON.stringify(row.prompts || {}));
     return base;
+  }
+
+  /* Old progresses began at level 1. Lift that untouched default to level 3
+     once. A locked level, a level the parent picked, or any level other than
+     1 stays as it is. Practice records are not touched. */
+  function liftDifficulty(profile) {
+    if (!profile || profile.difficultyLifted) return false;
+    var modules = profile.modules || {};
+    Object.keys(modules).forEach(function (id) {
+      var mod = modules[id];
+      if (!mod || mod.locked || mod.levelChosen) return;
+      if (Number(mod.level) === 1) mod.level = 3;
+    });
+    profile.difficultyLifted = true;
+    return true;
+  }
+
+  function migrateStoredDifficulty(db) {
+    return requestResult(db.transaction("bundles", "readonly").objectStore("bundles").getAll()).then(function (bundles) {
+      var jobs = [];
+      (bundles || []).forEach(function (bundle) {
+        if (!liftDifficulty(bundle)) return;
+        if (active && active.id === bundle.id) active = bundle;
+        jobs.push(putProfile(db, bundle));
+      });
+      return Promise.all(jobs);
+    });
   }
 
   function passwordValue(db) {
@@ -351,7 +384,8 @@
         questions: JSON.parse(JSON.stringify(profile.questions || [])),
         flags: JSON.parse(JSON.stringify(profile.flags || [])),
         images: parts[0],
-        rewards: parts[1]
+        rewards: parts[1],
+        difficultyLifted: !!profile.difficultyLifted
       };
     });
   }
@@ -365,12 +399,14 @@
     profile.trials = file.trials || [];
     profile.questions = file.questions || [];
     profile.flags = file.flags || [];
+    profile.difficultyLifted = !!file.difficultyLifted;
     profile.images = (file.images || []).map(function (image) {
       return { key: image.key, name: image.name || "", kind: image.kind || "", blob: dataToBlob(image) };
     });
     profile.rewards = (file.rewards || []).map(function (reward) {
       return { id: reward.id, name: reward.name || "", blob: dataToBlob(reward) };
     });
+    if (!profile.difficultyLifted) liftDifficulty(profile);
     return profile;
   }
 
@@ -538,6 +574,7 @@
     if (!clean) return Promise.reject(new Error("name"));
     return useDb(function (db) {
       var profile = emptyProfile(newId(), clean);
+      profile.difficultyLifted = true;
       return putProfile(db, profile).then(function () {
         active = profile;
         return metaSet(db, "activeProfileId", profile.id);
@@ -624,6 +661,7 @@
     copy.trials = JSON.parse(JSON.stringify(profile.trials || []));
     copy.questions = JSON.parse(JSON.stringify(profile.questions || []));
     copy.flags = JSON.parse(JSON.stringify(profile.flags || []));
+    copy.difficultyLifted = !!profile.difficultyLifted;
     copy.images = (profile.images || []).map(function (image) {
       return { key: image.key, name: image.name || "", kind: image.kind || "", blob: image.blob };
     });

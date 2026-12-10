@@ -60,7 +60,7 @@
       question.options.forEach(function (opt) {
         var button = choiceButton(opt);
         button.addEventListener("click", function () {
-          if (!alive || button.disabled || button.classList.contains("is-gray")) return;
+          if (!alive || button.classList.contains("is-quiet")) return;
           hooks.onClick();
           if (opt.id === question.correct) hooks.onCorrect();
           else hooks.onWrong();

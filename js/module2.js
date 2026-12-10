@@ -65,7 +65,7 @@
         img.draggable = false;
         button.appendChild(img);
         button.addEventListener("click", function () {
-          if (!alive || !revealed || button.disabled || button.classList.contains("is-gray")) return;
+          if (!alive || !revealed || button.classList.contains("is-quiet")) return;
           var doneAlready = false;
           for (var i = 0; i < step; i++) {
             if (question.steps[i] === opt.id) doneAlready = true;

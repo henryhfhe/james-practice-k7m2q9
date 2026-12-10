@@ -1,9 +1,8 @@
 /* Session flow, prompt hierarchy, records, and moving between levels.
    Only a correct answer at prompt level 0 counts as independent.
    Level changes look at the last 10 trials that started at prompt level 0
-   on the current level. Teaching trials are saved, but they do not move
-   the level — new items start at prompt 3, and counting those as failures
-   would push the level back down on the same day. */
+   on the current level. A retry that needed a prompt is saved, and it
+   counts only when the try itself started with no prompt. */
 (function () {
   var session = null;
   var trial = null;
