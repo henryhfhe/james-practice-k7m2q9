@@ -210,9 +210,11 @@ h1 {
   transform: scale(1.04);
 }
 
-.choice.is-gray {
-  opacity: 0.35;
-  filter: grayscale(0.55);
+/* Strongest prompt: other pictures do not take taps.
+   They stay full color, full opacity, and the same border as a normal picture. */
+.choice.is-quiet {
+  opacity: 1;
+  filter: none;
   pointer-events: none;
 }
 
