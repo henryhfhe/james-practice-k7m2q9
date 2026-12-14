@@ -47,13 +47,13 @@ A parent can replace any photo from the Parent page. Replacing a photo does not 
 | fish.jpg | fish | James St. John | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3ACarassius_auratus_auratus_%28goldfish%29_1.jpg |
 | flower.jpg | flower | John Seb Barber | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AField_sunflower_-_France1.jpg |
 | frog.jpg | frog | Warlen G Vasco warlengvasco | CC0 | https://commons.wikimedia.org/wiki/File%3AFrog_on_gravel_%28Unsplash%29.jpg |
-| grapes.jpg | grapes | State Government Photographer | CC0 | https://commons.wikimedia.org/wiki/File%3AA_Bunch_of_Grapes%28GN04967%29.jpg |
+| grapes.jpg | grapes | Ian Schneider on Unsplash | CC0 | https://commons.wikimedia.org/wiki/File%3AA_bunch_of_grapes_on_a_vine.jpg |
 | green-apple.jpg | green-apple | Gyori Fanni | CC0 | https://commons.wikimedia.org/wiki/File%3AApple_%28168130165%29.jpg |
 | green-ball.jpg | green-ball | Rachel Hendrix | Public domain | https://commons.wikimedia.org/wiki/File%3A2018_Easter_Egg_Roll_%280367a047-e12f-4b44-83ce-dd41ef6e435c%29.jpg |
 | hat.jpg | hat | Fumikas Sagisavas | CC0 | https://commons.wikimedia.org/wiki/File%3AJazz_straw_hat.jpg |
 | horse.jpg | horse | Halyna Feshchak | CC0 | https://commons.wikimedia.org/wiki/File%3ABeautiful_Brown_Horse_%28198516275%29.jpeg |
 | hot-cup.jpg | hot-cup | Jeffrey Wegrzyn jeffreymwegrzyn | CC0 | https://commons.wikimedia.org/wiki/File%3ACoffee_at_Christmas_%28Unsplash%29.jpg |
-| house.jpg | house | Doug Coldwell | CC BY 2.0 | https://commons.wikimedia.org/wiki/File%3AAlston_House_exterior_rear.jpg |
+| house.jpg | house | Gus Ruballo gusruballo | CC0 | https://commons.wikimedia.org/wiki/File%3ACozy_white_house_%28Unsplash%29.jpg |
 | hugging.jpg | hugging | U.S. Navy photo by John Narewski | Public domain | https://commons.wikimedia.org/wiki/File%3AUS_Navy_101015-N-8467N-003_Senior_Chief_Fire_Control_Technician_David_Fennell_hugs_his_three-year-old_daughter_during_a_homecoming_celebration_for.jpg |
 | jumping.jpg | jumping | Lance Cpl. Ryan M. Joyner | Public domain | https://commons.wikimedia.org/wiki/File%3AElementary_school_students_conduct_jumping_jacks_to_warm_up_USMC-120214-M-MA421-288.jpg |
 | kicking.jpg | kicking | ADKPhoto | CC0 | https://commons.wikimedia.org/wiki/File%3ABoy_Kicking_Soccer_Ball_at_Adirondack_Camp_in_NY.jpg |
@@ -72,11 +72,11 @@ A parent can replace any photo from the Parent page. Replacing a photo does not 
 | red-cup.jpg | red-cup | Nori Picture | CC BY 4.0 | https://commons.wikimedia.org/wiki/File%3A190629_KFAN_DAY_1%ED%83%84%2C_%EB%B0%B1%EC%8A%B9%ED%98%B8_02.jpg |
 | red-hat.jpg | red-hat | Elisabeth Eriksson | CC BY 4.0 | https://commons.wikimedia.org/wiki/File%3AHuvudliggaren%2C_Toppm%C3%B6ssa_fr._YtterHogdals_sn._H%C3%A4rjedalen_fgd._Helsingland._R%C3%B6d%2C_numera_avlagd_-_Nordiska_museet_-_NM.0013856_%281%29.jpg |
 | red-shoe.jpg | red-shoe | anika | CC0 | https://commons.wikimedia.org/wiki/File%3AOld_red_shoe_-_Flickr_-_ani.jpg |
-| running.jpg | running | Douglas Stutz | Public domain | https://commons.wikimedia.org/wiki/File%3ANavy_Medicine_Runners_participate_in_200_mile_relay_%289180517%29.jpg |
+| running.jpg | running | NPS Photo | Public domain | https://commons.wikimedia.org/wiki/File%3AMan_Jogging_on_Arch_Grounds_%28e6c65c62-6a31-485c-9969-bba5300005a9%29.jpg |
 | sheep.jpg | sheep | Brück &amp; Sohn Kunstverlag Meißen | CC0 | https://commons.wikimedia.org/wiki/File%3A05689-Leutewitz-1905-Vollblut_Merino_Sch%C3%A4ferei-Br%C3%BCck_%26_Sohn_Kunstverlag.jpg |
 | shirt.jpg | shirt | Autumn Goodman auttgood | CC0 | https://commons.wikimedia.org/wiki/File%3AGuy_in_blue_t-shirt_cropped_smaller.jpg |
 | shoe.jpg | shoe | Smithsonian Institute | CC0 | https://commons.wikimedia.org/wiki/File%3A1985_Air_Jordan_1s.jpg |
-| sitting.jpg | sitting | State Government Photographer | CC0 | https://commons.wikimedia.org/wiki/File%3ABaby_sitting_in_garden%28GN00435%29.jpg |
+| sitting.jpg | sitting | Wilfredo Rodríguez (Wilfredor) | CC0 | https://commons.wikimedia.org/wiki/File%3AWoman_reading_in_the_Jardin_botanique_de_Montr%C3%A9al.jpg |
 | sleeping.jpg | sleeping | Alessandro Zangrilli | Public domain | https://commons.wikimedia.org/wiki/File%3AA_child_sleeping.jpg |
 | small-ball.jpg | small-ball | 27707 | CC0 | https://commons.wikimedia.org/wiki/File%3AGolf-ball_in_the_rough.jpg |
 | small-cup.jpg | small-cup | Chevanon Photography | CC0 | https://commons.wikimedia.org/wiki/File%3AClose-up_of_espresso_machine_with_two_brown_coffee_cups.jpg |

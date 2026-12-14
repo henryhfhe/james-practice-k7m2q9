@@ -1,8 +1,8 @@
 /* Draws prompt levels 0–3 onto choice buttons. Every picture stays in color.
    Level 1: a calm border for one second.
    Level 2: the same border stays, and every picture can still be tapped.
-   Level 3: the border stays. Other pictures do not take taps, and they
-   look the same as any other picture. Modules 3–5 can use this too. */
+   Level 3: the border stays, exactly like level 2 — every picture can
+   still be tapped. Modules 3–5 can use this too. */
 (function () {
   var hintTimer = null;
 
@@ -42,11 +42,6 @@
     }
 
     correctBtn.classList.add("is-steady");
-    if (level < 3) return;
-
-    for (var n = 0; n < all.length; n++) {
-      if (all[n] !== correctBtn) all[n].classList.add("is-quiet");
-    }
   }
 
   window.JamesPromptUI = {
