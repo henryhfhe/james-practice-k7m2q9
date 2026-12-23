@@ -1,7 +1,7 @@
 {
   "name": "James Learning",
   "short_name": "James",
-  "description": "A quiet practice app for words and directions.",
+  "description": "Teen-friendly quests for implied meaning and logic.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
